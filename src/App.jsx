@@ -58,8 +58,8 @@ const projects = [
   {
     label: "freitas boost",
     detail: {
-      "pt-BR": "app nativo para Windows",
-      en: "native Windows app",
+      "pt-BR": "otimizador de FPS para Windows",
+      en: "FPS optimizer for Windows",
     },
     href: "https://github.com/freitasbtw/freitas-boost",
     icon: Monitor,
