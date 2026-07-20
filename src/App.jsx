@@ -259,7 +259,7 @@ function App() {
         <header className="lg:sticky lg:top-24">
           <div className="photo-frame group relative mb-7 aspect-square w-[min(70vw,17rem)] overflow-hidden bg-[#171718] sm:w-[17rem] lg:w-[13.2rem]">
             <img
-              src="/gabriel-freitas.jpg"
+              src={`${import.meta.env.BASE_URL}gabriel-freitas.jpg`}
               alt={text.portraitAlt}
               className="h-full w-full object-cover object-[center_34%] grayscale-[0.18] transition-[filter,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025] group-hover:grayscale-0"
               fetchPriority="high"
