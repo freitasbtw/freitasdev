@@ -18,6 +18,7 @@ html {
   min-width: 320px;
   background: #0a0a0b;
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -40,42 +41,48 @@ a {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
 }
 
-.photo-frame,
-header > p,
-header > h1,
-header > h1 + p,
-.reveal-section,
+.profile-reveal,
+.content-reveal,
+.project-rail,
+.project-entry,
 footer {
   opacity: 0;
   animation: reveal 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.photo-frame {
+.profile-reveal {
   animation-delay: 60ms;
 }
 
-header > p {
-  animation-delay: 130ms;
+.content-reveal {
+  animation-delay: 140ms;
 }
 
-header > h1 {
-  animation-delay: 190ms;
+.project-rail {
+  animation-delay: 260ms;
 }
 
-header > h1 + p {
-  animation-delay: 250ms;
-}
-
-.reveal-section:first-child {
-  animation-delay: 300ms;
-}
-
-.reveal-section:nth-child(2) {
-  animation-delay: 390ms;
+.project-entry {
+  animation-delay: calc(360ms + var(--project-delay));
 }
 
 footer {
-  animation-delay: 480ms;
+  animation-delay: 520ms;
+}
+
+.rail-scroll {
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 1rem;
+  scroll-snap-type: inline mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes reveal {
