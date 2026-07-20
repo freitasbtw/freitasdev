@@ -142,7 +142,7 @@ function LanguageSwitcher({ language, onChange }) {
   return (
     <div
       aria-label="Language selector"
-      className="flex items-center border border-white/[0.13] bg-[#0a0a0b]/90 p-1 backdrop-blur-sm"
+      className="flex items-center rounded-full border border-white/[0.13] bg-[#0a0a0b]/88 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md"
       role="group"
     >
       {options.map((option) => {
@@ -156,7 +156,7 @@ function LanguageSwitcher({ language, onChange }) {
             aria-label={option.label}
             aria-pressed={selected}
             onClick={() => onChange(option.id)}
-            className={`flex min-h-8 items-center gap-1.5 px-2 text-[0.66rem] font-semibold tracking-[0.08em] outline-none transition-[background-color,color,transform] duration-300 focus-visible:ring-1 focus-visible:ring-white active:translate-y-px ${
+            className={`flex min-h-8 touch-manipulation items-center gap-1.5 rounded-full px-2.5 text-[0.66rem] font-semibold tracking-[0.08em] outline-none transition-[background-color,color,transform] duration-300 focus-visible:ring-1 focus-visible:ring-white active:scale-[0.97] ${
               selected
                 ? "bg-white text-[#0a0a0b]"
                 : "text-[#8f8f8c] hover:bg-white/[0.06] hover:text-white"
@@ -178,7 +178,7 @@ function LinkRow({ item, index, language }) {
 
   return (
     <a
-      className="group relative grid min-h-16 grid-cols-[2rem_minmax(0,1fr)_auto_1.25rem] items-center gap-3 overflow-hidden border-t border-white/[0.13] px-3 text-[#f4f4f2] outline-none transition-[color,transform] duration-300 ease-out hover:text-white focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-white active:translate-y-px sm:min-h-[3.65rem] sm:grid-cols-[2rem_minmax(0,1fr)_minmax(8rem,auto)_1.25rem]"
+      className="group relative grid min-h-[4.6rem] touch-manipulation grid-cols-[2rem_minmax(0,1fr)_1.25rem] items-center gap-3 overflow-hidden border-t border-white/[0.13] px-2 text-[#f4f4f2] outline-none transition-[color,transform] duration-300 ease-out hover:text-white focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-white active:scale-[0.99] sm:min-h-[3.65rem] sm:grid-cols-[2rem_minmax(0,1fr)_minmax(8rem,auto)_1.25rem] sm:px-3"
       href={item.href}
       target="_blank"
       rel="noreferrer"
@@ -193,8 +193,13 @@ function LinkRow({ item, index, language }) {
         className="relative size-[1.28rem] transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-105"
         weight="regular"
       />
-      <span className="relative min-w-0 text-[1.02rem] font-semibold tracking-[-0.025em] sm:text-base">
-        {item.label}
+      <span className="relative min-w-0">
+        <span className="block text-[1.02rem] font-semibold tracking-[-0.025em] sm:text-base">
+          {item.label}
+        </span>
+        <span className="mt-0.5 block truncate text-[0.75rem] leading-snug text-[#858583] transition-colors duration-300 group-hover:text-[#aaa9a7] sm:hidden">
+          {detail}
+        </span>
       </span>
       <span className="relative hidden text-right text-[0.84rem] text-[#929291] transition-colors duration-300 group-hover:text-[#b9b9b7] sm:block">
         {detail}
@@ -213,7 +218,7 @@ function LinkSection({ id, eyebrow, items, language, offset = 0 }) {
     <section aria-labelledby={`${id}-title`} className="reveal-section">
       <h2
         id={`${id}-title`}
-        className="mb-1 px-3 text-[0.76rem] font-normal lowercase tracking-[-0.01em] text-[#868684]"
+        className="mb-2 px-2 text-[0.72rem] font-medium lowercase tracking-[0.015em] text-[#868684] sm:mb-1 sm:px-3 sm:text-[0.76rem] sm:font-normal sm:tracking-[-0.01em]"
       >
         {eyebrow}
       </h2>
@@ -251,13 +256,15 @@ function App() {
     <div className="relative min-h-[100dvh] bg-[#0a0a0b] text-[#f4f4f2] selection:bg-white selection:text-[#0a0a0b]">
       <div aria-hidden="true" className="noise-layer" />
 
-      <div className="absolute left-1/2 top-5 flex w-full max-w-[72rem] -translate-x-1/2 justify-end px-5 sm:px-8 md:px-10 lg:px-14">
-        <LanguageSwitcher language={language} onChange={setLanguage} />
+      <div className="fixed left-1/2 top-[max(1rem,env(safe-area-inset-top))] z-20 flex w-full max-w-[72rem] -translate-x-1/2 justify-end px-4 pointer-events-none sm:px-8 md:px-10 lg:px-14">
+        <div className="pointer-events-auto">
+          <LanguageSwitcher language={language} onChange={setLanguage} />
+        </div>
       </div>
 
-      <main className="mx-auto grid min-h-[calc(100dvh-6rem)] w-full max-w-[72rem] grid-cols-1 gap-16 px-5 pb-16 pt-24 sm:px-8 md:px-10 md:py-24 lg:grid-cols-[minmax(18rem,0.86fr)_minmax(26rem,1.14fr)] lg:items-start lg:gap-28 lg:px-14 xl:gap-36">
+      <main className="mx-auto grid min-h-[calc(100dvh-6rem)] w-full max-w-[72rem] grid-cols-1 gap-12 px-4 pb-14 pt-20 sm:gap-16 sm:px-8 sm:pb-16 sm:pt-24 md:px-10 md:py-24 lg:grid-cols-[minmax(18rem,0.86fr)_minmax(26rem,1.14fr)] lg:items-start lg:gap-28 lg:px-14 xl:gap-36">
         <header className="lg:sticky lg:top-24">
-          <div className="photo-frame group relative mb-7 aspect-square w-[min(70vw,17rem)] overflow-hidden bg-[#171718] sm:w-[17rem] lg:w-[13.2rem]">
+          <div className="photo-frame group relative mb-6 aspect-square w-[min(62vw,15rem)] overflow-hidden bg-[#171718] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] sm:mb-7 sm:w-[17rem] lg:w-[13.2rem]">
             <img
               src={`${import.meta.env.BASE_URL}gabriel-freitas.jpg`}
               alt={text.portraitAlt}
@@ -273,16 +280,19 @@ function App() {
           <p className="mb-2 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-[#777775]">
             Gabriel Da Silva Freitas
           </p>
-          <h1 className="max-w-[12ch] text-[clamp(2.45rem,5vw,3.45rem)] font-semibold leading-[0.98] tracking-[-0.065em]">
+          <h1 className="max-w-[12ch] text-[clamp(2.25rem,10.5vw,3.45rem)] font-semibold leading-[0.98] tracking-[-0.065em] sm:text-[clamp(2.45rem,5vw,3.45rem)]">
             <span className="block">{text.greeting[0]}</span>
-            <span className="block">{text.greeting[1]}</span>
+            <span className="block">
+              {" "}
+              {text.greeting[1]}
+            </span>
           </h1>
-          <p className="mt-4 min-h-[3.4rem] max-w-[28rem] text-[1.02rem] leading-relaxed tracking-[-0.02em] text-[#a8a8a5] sm:min-h-[3.75rem] sm:text-[1.08rem]">
+          <p className="mt-4 min-h-[3.4rem] max-w-[28rem] text-base leading-relaxed tracking-[-0.02em] text-[#a8a8a5] sm:min-h-[3.75rem] sm:text-[1.08rem]">
             {text.subtitle}
           </p>
         </header>
 
-        <div className="flex min-w-0 flex-col gap-10 lg:pt-1">
+        <div className="flex min-w-0 flex-col gap-9 sm:gap-10 lg:pt-1">
           <LinkSection
             id="social-links"
             eyebrow={text.findMe}
@@ -299,7 +309,7 @@ function App() {
         </div>
       </main>
 
-      <footer className="mx-auto flex w-[calc(100%-2.5rem)] max-w-[65rem] items-center justify-between border-t border-white/[0.13] py-7 text-[0.75rem] text-[#777775] sm:w-[calc(100%-4rem)]">
+      <footer className="mx-auto flex w-[calc(100%-2rem)] max-w-[65rem] items-center justify-between border-t border-white/[0.13] pb-[calc(1.75rem+env(safe-area-inset-bottom))] pt-7 text-[0.75rem] text-[#777775] sm:w-[calc(100%-4rem)] sm:py-7">
         <span>© {new Date().getFullYear()} Gabriel Da Silva Freitas</span>
       </footer>
     </div>
