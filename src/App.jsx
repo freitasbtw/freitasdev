@@ -1,25 +1,25 @@
 import {
   ArrowUpRight,
+  Eye,
   GithubLogo,
   InstagramLogo,
   LinkedinLogo,
   Monitor,
   Planet,
-  RocketLaunch,
   XLogo,
 } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 
 const copy = {
   "pt-BR": {
-    greeting: "hey, eu sou o gabriel.",
+    greeting: ["hey, eu sou o", "gabriel."],
     subtitle: "construindo produtos, aplicativos e experiências digitais.",
     findMe: "me encontre",
     thingsIBuild: "coisas que eu construo",
     portraitAlt: "Retrato de Gabriel Da Silva Freitas",
   },
   en: {
-    greeting: "hey, i'm gabriel.",
+    greeting: ["hey, i'm", "gabriel."],
     subtitle: "building products, apps, and digital experiences.",
     findMe: "find me",
     thingsIBuild: "things i build",
@@ -65,13 +65,13 @@ const projects = [
     icon: Monitor,
   },
   {
-    label: "instituto gomes",
+    label: "vigilante ai",
     detail: {
-      "pt-BR": "experiência digital para o basquete",
-      en: "digital experience for basketball",
+      "pt-BR": "monitoramento de EPI com IA",
+      en: "AI-powered PPE monitoring",
     },
-    href: "https://instituto-gomes-basquete.vercel.app",
-    icon: RocketLaunch,
+    href: "https://github.com/freitasbtw/vigilante-ai",
+    icon: Eye,
   },
   {
     label: "where it falls",
@@ -208,11 +208,11 @@ function LinkRow({ item, index, language }) {
   );
 }
 
-function LinkSection({ eyebrow, items, language, offset = 0 }) {
+function LinkSection({ id, eyebrow, items, language, offset = 0 }) {
   return (
-    <section aria-labelledby={`${eyebrow}-title`} className="reveal-section">
+    <section aria-labelledby={`${id}-title`} className="reveal-section">
       <h2
-        id={`${eyebrow}-title`}
+        id={`${id}-title`}
         className="mb-1 px-3 text-[0.76rem] font-normal lowercase tracking-[-0.01em] text-[#868684]"
       >
         {eyebrow}
@@ -255,7 +255,7 @@ function App() {
         <LanguageSwitcher language={language} onChange={setLanguage} />
       </div>
 
-      <main className="mx-auto grid min-h-[calc(100dvh-6rem)] w-full max-w-[72rem] grid-cols-1 gap-16 px-5 pb-16 pt-24 sm:px-8 md:items-center md:px-10 md:py-24 lg:grid-cols-[minmax(18rem,0.86fr)_minmax(26rem,1.14fr)] lg:gap-28 lg:px-14 xl:gap-36">
+      <main className="mx-auto grid min-h-[calc(100dvh-6rem)] w-full max-w-[72rem] grid-cols-1 gap-16 px-5 pb-16 pt-24 sm:px-8 md:px-10 md:py-24 lg:grid-cols-[minmax(18rem,0.86fr)_minmax(26rem,1.14fr)] lg:items-start lg:gap-28 lg:px-14 xl:gap-36">
         <header className="lg:sticky lg:top-24">
           <div className="photo-frame group relative mb-7 aspect-square w-[min(70vw,17rem)] overflow-hidden bg-[#171718] sm:w-[17rem] lg:w-[13.2rem]">
             <img
@@ -274,20 +274,23 @@ function App() {
             Gabriel Da Silva Freitas
           </p>
           <h1 className="max-w-[12ch] text-[clamp(2.45rem,5vw,3.45rem)] font-semibold leading-[0.98] tracking-[-0.065em]">
-            {text.greeting}
+            <span className="block">{text.greeting[0]}</span>
+            <span className="block">{text.greeting[1]}</span>
           </h1>
-          <p className="mt-4 max-w-[28rem] text-[1.02rem] leading-relaxed tracking-[-0.02em] text-[#a8a8a5] sm:text-[1.08rem]">
+          <p className="mt-4 min-h-[3.4rem] max-w-[28rem] text-[1.02rem] leading-relaxed tracking-[-0.02em] text-[#a8a8a5] sm:min-h-[3.75rem] sm:text-[1.08rem]">
             {text.subtitle}
           </p>
         </header>
 
         <div className="flex min-w-0 flex-col gap-10 lg:pt-1">
           <LinkSection
+            id="social-links"
             eyebrow={text.findMe}
             items={socialLinks}
             language={language}
           />
           <LinkSection
+            id="project-links"
             eyebrow={text.thingsIBuild}
             items={projects}
             language={language}
