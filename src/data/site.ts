@@ -1,60 +1,84 @@
 import type { ImageMetadata } from "astro";
-import boost from "../assets/freitas-boost.png";
+import github from "@phosphor-icons/core/regular/github-logo.svg?raw";
+import instagram from "@phosphor-icons/core/regular/instagram-logo.svg?raw";
+import linkedin from "@phosphor-icons/core/regular/linkedin-logo.svg?raw";
+import x from "@phosphor-icons/core/regular/x-logo.svg?raw";
+import fluentwords from "../assets/fluentwords.png";
+import mindfit from "../assets/mindfit.png";
+import felipe from "../assets/people/felipe.jpg";
+import gabriel from "../assets/people/gabriel.jpg";
+import mateus from "../assets/people/mateus.jpg";
+import murilo from "../assets/people/murilo.jpg";
+import roberto from "../assets/people/roberto.jpg";
 import vigilante from "../assets/vigilante-ai.png";
 import whereItFalls from "../assets/where-it-falls.png";
 
 export type Lang = "pt-BR" | "en";
 type Text = Record<Lang, string>;
 
+interface Person { name: string; photo: ImageMetadata }
+
+const people = {
+  gabriel: { name: "Gabriel", photo: gabriel },
+  murilo: { name: "Murilo", photo: murilo },
+  mateus: { name: "Mateus", photo: mateus },
+  roberto: { name: "Roberto", photo: roberto },
+  felipe: { name: "Felipe", photo: felipe },
+} satisfies Record<string, Person>;
+
 export const socials = [
-  { label: "LinkedIn", handle: "/in/gabriel-dsf", href: "https://www.linkedin.com/in/gabriel-dsf/" },
-  { label: "GitHub", handle: "@freitasbtw", href: "https://github.com/freitasbtw" },
-  { label: "X", handle: "@Freitasbtw", href: "https://x.com/Freitasbtw" },
-  { label: "Instagram", handle: "@freitasbtw_", href: "https://www.instagram.com/freitasbtw_/" },
+  { label: "GitHub", handle: "@freitasbtw", href: "https://github.com/freitasbtw", icon: github },
+  { label: "X / Twitter", handle: "@Freitasbtw", href: "https://x.com/Freitasbtw", icon: x },
+  { label: "Instagram", handle: "@freitasbtw_", href: "https://www.instagram.com/freitasbtw_/", icon: instagram },
+  { label: "LinkedIn", handle: "/in/gabriel-dsf", href: "https://www.linkedin.com/in/gabriel-dsf/", icon: linkedin },
 ];
 
 export const copy = {
   "pt-BR": {
-    title: "Gabriel Freitas, desenvolvedor de produtos digitais",
-    description:
-      "Portfólio de Gabriel Da Silva Freitas: software para desktop, web e inteligência artificial.",
+    title: "Gabriel Da Silva Freitas — Desenvolvedor",
+    description: "Portfólio de Gabriel Da Silva Freitas — desenvolvedor de produtos, aplicativos e experiências digitais.",
     skip: "Pular para o conteúdo",
-    nav: "Navegação principal",
-    projects: "Projetos",
-    contact: "Contato",
-    headline: "Software para problemas reais.",
-    bio: "Sou Gabriel Freitas, desenvolvedor de produtos digitais. Crio software para desktop, web e inteligência artificial, com atenção à experiência, à performance e à engenharia.",
-    explore: "Ver projetos",
-    portraitAlt: "Gabriel Freitas à noite, com uma avenida arborizada ao fundo",
-    built: "Tecnologias",
-    source: "Ver código",
-    live: "Abrir projeto",
+    nav: "Navegação da página",
+    language: "Idioma",
+    role: "desenvolvedor de produtos digitais",
+    about: "sobre",
+    projects: "projetos",
+    eyebrow: "Olá, eu sou Gabriel.",
+    headline1: "software para",
+    headline2: "problemas reais.",
+    bio: "Desenvolvo produtos para desktop, web e inteligência artificial. Meu foco está na interseção entre experiência, performance e engenharia: transformar ideias em software claro, útil e bem construído.",
+    explore: "explorar projetos",
+    projectsIntro: "Uma seleção de produtos construídos para resolver problemas concretos.",
+    solo: "projeto solo",
+    tldr: "RESUMO",
+    source: "Código",
+    live: "Projeto online",
     newTab: "abre em nova aba",
-    contactTitle: "Vamos conversar?",
-    contactText: "O melhor caminho para falar comigo é pelo LinkedIn. O código fica no GitHub.",
-    top: "Voltar ao topo",
+    portraitAlt: "Retrato de Gabriel Da Silva Freitas",
     notFound: "Esta página não existe.",
     home: "Ir para o início",
   },
   en: {
-    title: "Gabriel Freitas, digital product developer",
-    description:
-      "Portfolio of Gabriel Da Silva Freitas: desktop, web and artificial intelligence software.",
+    title: "Gabriel Da Silva Freitas — Developer",
+    description: "Portfolio of Gabriel Da Silva Freitas — developer of products, apps, and digital experiences.",
     skip: "Skip to content",
-    nav: "Main navigation",
-    projects: "Projects",
-    contact: "Contact",
-    headline: "Software for real problems.",
-    bio: "I'm Gabriel Freitas, a digital product developer. I build desktop, web and artificial intelligence software, with care for experience, performance and engineering.",
-    explore: "See projects",
-    portraitAlt: "Gabriel Freitas at night, with a tree-lined avenue in the background",
-    built: "Built with",
-    source: "View source",
-    live: "Open project",
+    nav: "Page navigation",
+    language: "Language",
+    role: "digital product developer",
+    about: "about",
+    projects: "projects",
+    eyebrow: "Hi, I'm Gabriel.",
+    headline1: "software for",
+    headline2: "real problems.",
+    bio: "I build desktop, web, and artificial intelligence products. My work sits at the intersection of experience, performance, and engineering: turning ideas into clear, useful, and well-built software.",
+    explore: "explore projects",
+    projectsIntro: "A selection of products built to solve concrete problems.",
+    solo: "solo project",
+    tldr: "TLDR",
+    source: "Source",
+    live: "Live project",
     newTab: "opens in a new tab",
-    contactTitle: "Want to talk?",
-    contactText: "LinkedIn is the best way to reach me. My code lives on GitHub.",
-    top: "Back to top",
+    portraitAlt: "Portrait of Gabriel Da Silva Freitas",
     notFound: "This page doesn't exist.",
     home: "Go to the home page",
   },
@@ -63,81 +87,71 @@ export const copy = {
 export interface Project {
   id: string;
   title: string;
-  kind: Text;
-  headline: Text;
+  category: Text;
   summary: Text;
-  points: Record<Lang, string[]>;
   tags: string[];
+  /** Quem fez o projeto; com uma pessoa só, aparece como projeto solo. */
+  team: Person[];
   source?: string;
   live?: string;
   image: ImageMetadata;
-  alt: Text;
-  caption?: Text;
+  contain?: boolean;
 }
 
 export const projects: Project[] = [
   {
-    id: "freitas-boost",
-    title: "Freitas Boost",
-    kind: { "pt-BR": "Aplicativo para Windows", en: "Windows app" },
-    headline: {
-      "pt-BR": "Mais FPS, frametime estável e menos latência.",
-      en: "More FPS, stable frametime and lower latency.",
-    },
+    id: "fluentwords",
+    title: "FluentWords",
+    category: { "pt-BR": "Web · Educação", en: "Web · Education" },
     summary: {
-      "pt-BR": "Otimizador nativo para quem joga competitivo. Reúne em um só aplicativo os ajustes que costumam ficar espalhados pelo sistema.",
-      en: "A native optimizer for competitive players. It brings tweaks that are usually scattered across the system into one app.",
+      "pt-BR": "Plataforma para registrar, organizar e memorizar palavras em inglês. Reúne categorias, flashcards com repetição espaçada, estatísticas de progresso e ranking público em um PWA.",
+      en: "A platform to record, organize, and memorize English words. It brings categories, spaced-repetition flashcards, progress statistics, and a public ranking into one PWA.",
     },
-    points: {
-      "pt-BR": ["Limpeza, memória e processos", "Modo FPS para a hora do jogo", "Snapshots de segurança e diagnóstico"],
-      en: ["Cleanup, memory and processes", "FPS mode for game time", "Safety snapshots and diagnostics"],
-    },
-    tags: ["C#", ".NET", "WinUI 3"],
-    image: boost,
-    alt: { "pt-BR": "Ícone do Freitas Boost: uma letra F branca com uma seta em forma de raio", en: "Freitas Boost icon: a white letter F with a lightning-shaped arrow" },
-  },
-  {
-    id: "vigilante-ai",
-    title: "Vigilante AI",
-    kind: { "pt-BR": "Visão computacional, em equipe", en: "Computer vision, team project" },
-    headline: {
-      "pt-BR": "Segurança industrial monitorada em tempo real.",
-      en: "Industrial safety, monitored in real time.",
-    },
-    summary: {
-      "pt-BR": "Detecta capacete, colete e ausência de EPI em câmeras RTSP ou webcams, com um painel separado para cada empresa.",
-      en: "Detects helmets, vests and missing PPE on RTSP cameras or webcams, with a separate dashboard for each company.",
-    },
-    points: {
-      "pt-BR": ["Detecção de EPI direto no vídeo", "Violações reunidas em um painel", "Revisões humanas que retreinam o modelo"],
-      en: ["PPE detection straight from video", "Violations gathered in one dashboard", "Human reviews that retrain the model"],
-    },
-    tags: ["Python", "YOLOv8", "FastAPI", "Next.js"],
-    source: "https://github.com/freitasbtw/vigilante-ai",
-    live: "https://vigilante-ai.vercel.app",
-    image: vigilante,
-    alt: { "pt-BR": "Trabalhador com capacete e óculos de proteção marcados por caixas de detecção", en: "Worker with a helmet and safety glasses outlined by detection boxes" },
-    caption: { "pt-BR": "Imagem ilustrativa da detecção.", en: "Illustration of the detection." },
+    tags: ["Next.js", "Supabase", "Stripe"],
+    team: [people.gabriel],
+    source: "https://github.com/freitasbtw/fluentwords",
+    image: fluentwords,
+    contain: true,
   },
   {
     id: "where-it-falls",
     title: "Where It Falls",
-    kind: { "pt-BR": "Dados espaciais, em equipe na FIAP", en: "Space data, team project at FIAP" },
-    headline: {
-      "pt-BR": "Alertas para quem está embaixo.",
-      en: "Warnings for the people below.",
-    },
+    category: { "pt-BR": "Espaço · Inteligência de risco", en: "Space · Risk intelligence" },
     summary: {
-      "pt-BR": "Transforma previsões de reentrada de detritos espaciais em mapas de risco e alertas para defesa civil, aviação e população.",
-      en: "Turns space-debris reentry predictions into risk maps and alerts for civil defense, aviation and the public.",
+      "pt-BR": "Plataforma que transforma previsões de reentrada de detritos espaciais em corredores de risco, mapas e alertas para defesa civil, aviação e população.",
+      en: "A platform that turns space-debris reentry predictions into risk corridors, maps, and alerts for civil defense, aviation, and the public.",
     },
-    points: {
-      "pt-BR": ["Previsões oficiais do Space-Track", "Corredor de risco calculado no solo", "Índice por região e estrutura crítica"],
-      en: ["Official Space-Track predictions", "Risk corridor computed on the ground", "Score by region and critical asset"],
-    },
-    tags: ["FastAPI", "PostGIS", "React", "TypeScript"],
+    tags: ["FastAPI", "PostGIS", "React"],
+    team: [people.gabriel, people.murilo, people.mateus, people.roberto, people.felipe],
     source: "https://github.com/freitasbtw/whereitfalls",
     image: whereItFalls,
-    alt: { "pt-BR": "Painel do Where It Falls com mapa-múndi, corredor de risco e lista de quedas previstas", en: "Where It Falls dashboard with a world map, risk corridor and list of predicted reentries" },
+  },
+  {
+    id: "mindfit",
+    title: "MindFit",
+    category: { "pt-BR": "Saúde · Inteligência artificial", en: "Health · Artificial intelligence" },
+    summary: {
+      "pt-BR": "Plataforma fitness que acompanha alimentação, treinos e peso. Um assistente de IA recomenda refeições e exercícios que podem ser adicionados ao diário direto da conversa.",
+      en: "A fitness platform that tracks meals, workouts, and weight. An AI assistant recommends meals and exercises that can be added to the log straight from the chat.",
+    },
+    tags: ["Spring Boot", "React Native", "Angular", "MongoDB"],
+    team: [people.gabriel, people.murilo],
+    source: "https://github.com/freitasbtw/mindfit",
+    image: mindfit,
+    contain: true,
+  },
+  {
+    id: "vigilante-ai",
+    title: "Vigilante AI",
+    category: { "pt-BR": "IA · Visão computacional", en: "AI · Computer vision" },
+    summary: {
+      "pt-BR": "Sistema multi-tenant que detecta capacete, colete e ausência de EPI em streams RTSP ou webcams. Violações chegam a um painel e alimentam um ciclo de revisão e retreinamento.",
+      en: "A multi-tenant system that detects helmets, vests, and missing PPE in RTSP streams or webcams. Violations feed a dashboard and a review and retraining loop.",
+    },
+    tags: ["Python", "YOLOv8", "Next.js"],
+    team: [people.gabriel, people.murilo],
+    source: "https://github.com/freitasbtw/vigilante-ai",
+    live: "https://vigilante-ai.vercel.app",
+    image: vigilante,
   },
 ];

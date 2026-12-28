@@ -1,42 +1,77 @@
 ---
-import { Picture } from "astro:assets";
-import Arrow from "./Arrow.astro";
+import { Image, Picture } from "astro:assets";
+import arrow from "@phosphor-icons/core/regular/arrow-up-right.svg?raw";
+import github from "@phosphor-icons/core/regular/github-logo.svg?raw";
+import Icon from "./Icon.astro";
 import { copy, type Lang, type Project } from "../data/site";
 
-interface Props { project: Project; lang: Lang }
-const { project: p, lang } = Astro.props;
+interface Props { project: Project; lang: Lang; index: number }
+const { project: p, lang, index } = Astro.props;
 const t = copy[lang];
-const links = [
-  { href: p.live, text: t.live },
-  { href: p.source, text: t.source },
-].filter((l) => l.href);
+const alt = lang === "en" ? `${p.title} project visual` : `Visual do projeto ${p.title}`;
+const href = p.live ?? p.source;
+const Frame = href ? "a" : "div";
+const frameLink = href
+  ? { href, target: "_blank", rel: "noopener", "aria-label": `${p.title} (${t.newTab})` }
+  : {};
+const names = new Intl.ListFormat(lang, { type: "conjunction" }).format(p.team.map((m) => m.name));
+const link = "group inline-flex min-h-11 touch-manipulation items-center gap-2 text-sm font-medium text-[#d8d8d4] transition-colors duration-300 hover:text-white active:translate-y-px";
+const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5";
 ---
-<article class={`project ${p.id}`} id={p.id} aria-labelledby={`${p.id}-title`}>
-  <figure>
+<article
+  id={p.id}
+  class="project-entry grid scroll-mt-20 gap-6 border-t border-white/[0.13] py-10 md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:items-center md:gap-9 md:py-14"
+  style={`--project-delay: ${index * 90}ms`}
+>
+  <Frame {...frameLink} class="group relative block aspect-[16/10] overflow-hidden border border-white/[0.1] bg-[#101014]">
     <Picture
       src={p.image}
-      alt={p.alt[lang]}
+      alt={alt}
       formats={["avif"]}
       fallbackFormat="webp"
-      widths={[480, 800, 1200, 1600].filter((w) => w <= p.image.width)}
-      sizes={p.id === "freitas-boost" ? "(max-width: 860px) 60vw, 400px" : "(max-width: 860px) 135vw, 58vw"}
+      widths={[480, 800, 1200].filter((w) => w <= p.image.width)}
+      sizes="(max-width: 768px) 92vw, 420px"
+      class:list={[
+        "h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]",
+        p.contain ? "object-contain p-10 sm:p-12" : "object-cover",
+      ]}
     />
-    {p.caption && <figcaption>{p.caption[lang]}</figcaption>}
-  </figure>
-  <div class="details">
-    <p class="kind">{p.kind[lang]}</p>
-    <h3 id={`${p.id}-title`}>{p.title}</h3>
-    <p class="lead">{p.headline[lang]}</p>
-    <p>{p.summary[lang]}</p>
-    <ul class="points">{p.points[lang].map((x) => <li>{x}</li>)}</ul>
-    <p class="tags"><span>{t.built}</span> {p.tags.join(", ")}</p>
-    {links.length > 0 && (
-      <div class="actions">
-        {links.map((l) => (
-          <a class="button" href={l.href} target="_blank" rel="noopener" aria-label={`${l.text}: ${p.title} (${t.newTab})`}>
-            {l.text}<Arrow />
-          </a>
+    <span aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(180deg,transparent_62%,rgba(10,10,11,0.2))]"></span>
+    {href && (
+      <span class="absolute bottom-3 right-3 grid size-10 place-items-center border border-white/[0.14] bg-[#0a0a0b]/75 text-white backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+        <Icon svg={arrow} />
+      </span>
+    )}
+  </Frame>
+
+  <div class="min-w-0 max-md:text-center">
+    <p class="text-[0.8rem] font-medium text-[#8f8f8c]">{p.category[lang]}</p>
+    <h3 class="mt-1 text-[1.7rem] font-semibold leading-tight tracking-[-0.05em] sm:text-[1.9rem]">{p.title}</h3>
+    <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 max-md:justify-center">
+      <div class="flex -space-x-1">
+        {p.team.map((m) => (
+          <Image src={m.photo} alt="" title={m.name} width={36} height={36} densities={[1, 2, 3]} class="size-9 rounded-full object-cover ring-2 ring-[#0a0a0b]" />
         ))}
+      </div>
+      <p class="text-[0.85rem] text-[#a7a7a4]">{p.team.length > 1 ? names : `${names} · ${t.solo}`}</p>
+    </div>
+    <span class="mt-4 inline-flex bg-[#f0f0ec] px-1.5 py-0.5 text-[0.68rem] font-bold tracking-[0.08em] text-[#111113]">{t.tldr}</span>
+    <p class="mt-2 text-[0.98rem] leading-[1.65] text-[#a7a7a4]">{p.summary[lang]}</p>
+    <ul class="mt-4 flex flex-wrap gap-2 max-md:justify-center">
+      {p.tags.map((tag) => <li class="border border-white/[0.13] px-2.5 py-1 text-[0.76rem] text-[#a0a09d]">{tag}</li>)}
+    </ul>
+    {href && (
+      <div class="mt-4 flex flex-wrap gap-x-6 max-md:justify-center">
+        {p.source && (
+          <a href={p.source} target="_blank" rel="noopener" aria-label={`${t.source}: ${p.title} (${t.newTab})`} class={link}>
+            <Icon svg={github} class="size-[1.05rem]" />{t.source}<Icon svg={arrow} class={arrowClass} />
+          </a>
+        )}
+        {p.live && (
+          <a href={p.live} target="_blank" rel="noopener" aria-label={`${t.live}: ${p.title} (${t.newTab})`} class={link}>
+            {t.live}<Icon svg={arrow} class={arrowClass} />
+          </a>
+        )}
       </div>
     )}
   </div>

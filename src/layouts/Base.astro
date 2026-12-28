@@ -1,5 +1,5 @@
 ---
-import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource-variable/dm-sans";
 import "../styles/global.css";
 import { copy, type Lang } from "../data/site";
 
@@ -17,7 +17,7 @@ const pageTitle = title ?? t.title;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={t.description} />
-    <meta name="theme-color" content="#1737d1" />
+    <meta name="theme-color" content="#0a0a0b" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     {noindex ? <meta name="robots" content="noindex" /> : (
       <>
@@ -37,5 +37,8 @@ const pageTitle = title ?? t.title;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body><slot /></body>
+  <body class="bg-[#0a0a0b] text-[#f4f4f2] selection:bg-white selection:text-[#0a0a0b]">
+    <div aria-hidden="true" class="noise-layer"></div>
+    <slot />
+  </body>
 </html>
