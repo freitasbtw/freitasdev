@@ -1,0 +1,43 @@
+---
+import { Picture } from "astro:assets";
+import Arrow from "./Arrow.astro";
+import { copy, type Lang, type Project } from "../data/site";
+
+interface Props { project: Project; lang: Lang }
+const { project: p, lang } = Astro.props;
+const t = copy[lang];
+const links = [
+  { href: p.live, text: t.live },
+  { href: p.source, text: t.source },
+].filter((l) => l.href);
+---
+<article class={`project ${p.id}`} id={p.id} aria-labelledby={`${p.id}-title`}>
+  <figure>
+    <Picture
+      src={p.image}
+      alt={p.alt[lang]}
+      formats={["avif"]}
+      fallbackFormat="webp"
+      widths={[480, 800, 1200, 1600].filter((w) => w <= p.image.width)}
+      sizes={p.id === "freitas-boost" ? "(max-width: 860px) 60vw, 400px" : "(max-width: 860px) 135vw, 58vw"}
+    />
+    {p.caption && <figcaption>{p.caption[lang]}</figcaption>}
+  </figure>
+  <div class="details">
+    <p class="kind">{p.kind[lang]}</p>
+    <h3 id={`${p.id}-title`}>{p.title}</h3>
+    <p class="lead">{p.headline[lang]}</p>
+    <p>{p.summary[lang]}</p>
+    <ul class="points">{p.points[lang].map((x) => <li>{x}</li>)}</ul>
+    <p class="tags"><span>{t.built}</span> {p.tags.join(", ")}</p>
+    {links.length > 0 && (
+      <div class="actions">
+        {links.map((l) => (
+          <a class="button" href={l.href} target="_blank" rel="noopener" aria-label={`${l.text}: ${p.title} (${t.newTab})`}>
+            {l.text}<Arrow />
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</article>

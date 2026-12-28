@@ -1,0 +1,81 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Arrow from "./Arrow.astro";
+import Project from "./Project.astro";
+import portrait from "../assets/portrait.jpg";
+import { copy, projects, socials, type Lang } from "../data/site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const languages = [
+  { code: "pt-BR", short: "PT", name: "Português", href: `${base}/` },
+  { code: "en", short: "EN", name: "English", href: `${base}/en/` },
+];
+---
+<Base lang={lang}>
+  <a class="skip" href="#conteudo">{t.skip}</a>
+  <header class="top" id="topo">
+    <a class="name" href={lang === "en" ? `${base}/en/` : `${base}/`}>Gabriel Freitas</a>
+    <nav aria-label={t.nav}>
+      <a class="section-link" href="#projetos">{t.projects}</a>
+      <a class="section-link" href="#contato">{t.contact}</a>
+      <span class="langs">
+        {languages.map((l) => (
+          <a href={l.href} hreflang={l.code} lang={l.code} aria-label={`${l.short}, ${l.name}`} aria-current={l.code === lang ? "page" : undefined}>{l.short}</a>
+        ))}
+      </span>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="intro">
+        <h1>{t.headline}</h1>
+        <p>{t.bio}</p>
+        <div class="actions">
+          <a class="button solid" href="#projetos">{t.explore}<Arrow down /></a>
+          <a class="button" href={socials[0].href} target="_blank" rel="noopener" aria-label={`LinkedIn (${t.newTab})`}>LinkedIn<Arrow /></a>
+        </div>
+      </div>
+      <Picture
+        class="portrait"
+        src={portrait}
+        alt={t.portraitAlt}
+        formats={["avif", "webp"]}
+        widths={[480, 800, 1200]}
+        sizes="(max-width: 760px) 100vw, 46vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </section>
+
+    <section id="projetos" aria-labelledby="projetos-title">
+      <h2 id="projetos-title" class="projects-title">{t.projects}</h2>
+      {projects.map((project) => <Project project={project} lang={lang} />)}
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="contato-title">
+      <div>
+        <h2 id="contato-title">{t.contactTitle}</h2>
+        <p>{t.contactText}</p>
+      </div>
+      <ul>
+        {socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.label} ${s.handle} (${t.newTab})`}>
+              <strong>{s.label}</strong><span>{s.handle}</span><Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>© {new Date().getFullYear()} Gabriel Da Silva Freitas</span>
+    <a href="#topo">{t.top}</a>
+  </footer>
+</Base>
