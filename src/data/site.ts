@@ -36,7 +36,7 @@ export const socials = [
 
 export const copy = {
   "pt-BR": {
-    title: "Gabriel Freitas — Desenvolvedor",
+    title: "Gabriel Freitas",
     description: "Portfólio de Gabriel Freitas — desenvolvedor de produtos, aplicativos e experiências digitais.",
     skip: "Pular para o conteúdo",
     nav: "Navegação da página",
@@ -56,7 +56,7 @@ export const copy = {
     home: "Ir para o início",
   },
   en: {
-    title: "Gabriel Freitas — Developer",
+    title: "Gabriel Freitas",
     description: "Portfolio of Gabriel Freitas — developer of products, apps, and digital experiences.",
     skip: "Skip to content",
     nav: "Page navigation",
@@ -104,6 +104,7 @@ export const projects: Project[] = [
     team: [people.gabriel],
     live: "https://surica.cc/",
     image: surica,
+    contain: true,
   },
   {
     id: "fluentwords",
