@@ -1,6 +1,5 @@
 ---
 import { Picture } from "astro:assets";
-import arrowDown from "@phosphor-icons/core/regular/arrow-down.svg?raw";
 import folder from "@phosphor-icons/core/regular/folder-open.svg?raw";
 import user from "@phosphor-icons/core/regular/user.svg?raw";
 import Base from "../layouts/Base.astro";
@@ -92,14 +91,11 @@ const sections = [
       <section id="sobre" class="content-reveal scroll-mt-24 max-lg:text-center">
         <h1 class="text-[4.45rem] font-semibold leading-[0.94] tracking-[-0.06em] max-lg:sr-only">Gabriel Freitas</h1>
         <p class="mt-6 max-w-[42rem] max-lg:mx-auto text-[1.02rem] leading-[1.72] tracking-[-0.015em] text-[#a7a7a4] sm:text-[1.08rem]">{t.bio}</p>
-        <a href="#projetos" class="group mt-6 inline-flex min-h-11 touch-manipulation items-center gap-2 border-b border-white/[0.28] text-sm font-medium transition-colors duration-300 hover:border-white active:translate-y-px">
-          {t.explore}<Icon svg={arrowDown} class="size-4 transition-transform duration-300 group-hover:translate-y-1" />
-        </a>
       </section>
 
-      <section id="projetos" class="mt-20 scroll-mt-20" aria-labelledby="projects-title">
+      <section id="projetos" class="mt-12 scroll-mt-20" aria-labelledby="projects-title">
         <h2 id="projects-title" class="content-reveal max-lg:text-center text-[2rem] font-semibold tracking-[-0.055em]">{t.projects}</h2>
-        <p class="content-reveal mb-8 mt-2 max-w-[34rem] max-lg:mx-auto max-lg:text-center text-[0.95rem] leading-relaxed text-[#8f8f8c]">{t.projectsIntro}</p>
+        <p class="content-reveal mb-6 mt-1 max-w-[34rem] max-lg:mx-auto max-lg:text-center text-[0.95rem] leading-relaxed text-[#8f8f8c]">{t.projectsIntro}</p>
         {projects.map((project, index) => <Project project={project} lang={lang} index={index} />)}
       </section>
     </div>
