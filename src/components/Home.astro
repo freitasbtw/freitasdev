@@ -1,7 +1,8 @@
 ---
 import { Picture } from "astro:assets";
 import arrowDown from "@phosphor-icons/core/regular/arrow-down.svg?raw";
-import arrowRight from "@phosphor-icons/core/regular/arrow-right.svg?raw";
+import folder from "@phosphor-icons/core/regular/folder-open.svg?raw";
+import user from "@phosphor-icons/core/regular/user.svg?raw";
 import Base from "../layouts/Base.astro";
 import Flag from "./Flag.astro";
 import Icon from "./Icon.astro";
@@ -18,8 +19,8 @@ const languages = [
   { code: "en", short: "EN", name: "English (United States)", href: `${base}/en/` },
 ];
 const sections = [
-  { href: "#sobre", number: "01", label: t.about },
-  { href: "#projetos", number: "02", label: t.projects },
+  { href: "#sobre", icon: user, label: t.about },
+  { href: "#projetos", icon: folder, label: t.projects },
 ];
 ---
 <Base lang={lang}>
@@ -44,8 +45,8 @@ const sections = [
   </div>
 
   <main class="relative mx-auto grid w-full max-w-[76rem] grid-cols-1 gap-12 px-4 pb-16 pt-24 sm:px-8 lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:pb-20 lg:pt-20 xl:gap-20">
-    <aside aria-label="Gabriel Da Silva Freitas" class="profile-reveal self-start max-lg:text-center lg:sticky lg:top-20">
-      <div class="group relative aspect-square max-lg:mx-auto w-[min(52vw,12rem)] overflow-hidden bg-[#151517] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] sm:w-56 lg:w-full">
+    <aside aria-label="Gabriel Freitas" class="profile-reveal self-start max-lg:text-center lg:sticky lg:top-20">
+      <div class="group relative aspect-square max-lg:mx-auto w-[min(52vw,12rem)] overflow-hidden rounded-lg bg-[#151517] shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_12px_40px_rgba(255,255,255,0.05)] sm:w-56 lg:w-full">
         <Picture
           src={portrait}
           alt={t.portraitAlt}
@@ -60,10 +61,10 @@ const sections = [
         <span aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(180deg,transparent_62%,rgba(10,10,11,0.22))]"></span>
       </div>
 
-      <p class="mt-5 text-[1.35rem] font-semibold leading-tight tracking-[-0.04em]">Gabriel Da Silva Freitas</p>
-      <p class="mt-1 text-sm text-[#8f8f8c]">{t.role}</p>
+      <p class="mt-6 text-[1.8rem] font-medium leading-tight tracking-[-0.035em]">Gabriel Freitas</p>
+      <p class="mt-1 whitespace-nowrap text-[0.92rem] text-[#a0a09d]">{t.role}</p>
 
-      <ul class="mt-4 flex gap-1.5 max-lg:justify-center">
+      <ul class="mt-2 flex max-lg:justify-center lg:-ml-2.5">
         {socials.map((s) => (
           <li>
             <a
@@ -72,17 +73,16 @@ const sections = [
               rel="noopener"
               aria-label={`${s.label} ${s.handle} (${t.newTab})`}
               title={`${s.label} ${s.handle}`}
-              class="group/social grid size-11 touch-manipulation place-items-center border border-white/[0.11] text-[#a0a09d] transition-[background-color,color,transform] duration-300 hover:bg-white/[0.06] hover:text-white active:scale-[0.95]"
-            ><Icon svg={s.icon} class="size-[1.15rem] transition-transform duration-300 group-hover/social:-rotate-6" /></a>
+              class="group/social grid size-11 touch-manipulation place-items-center text-[#a0a09d] transition-[color,transform] duration-300 hover:text-white active:scale-[0.95]"
+            ><Icon svg={s.icon} class="size-7 transition-transform duration-300 group-hover/social:-translate-y-0.5" /></a>
           </li>
         ))}
       </ul>
 
-      <nav aria-label={t.nav} class="mt-7 hidden border-t border-white/[0.13] pt-3 lg:block">
+      <nav aria-label={t.nav} class="mt-4 hidden border-t border-white/[0.13] pt-4 lg:block">
         {sections.map((s) => (
-          <a href={s.href} class="group flex min-h-11 items-center justify-between text-sm text-[#a0a09d] transition-colors duration-300 hover:text-white">
-            <span><span class="mr-2 text-[#7d7d7a]">{s.number}</span>{s.label}</span>
-            <Icon svg={arrowRight} class="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+          <a href={s.href} class="group flex min-h-11 items-center gap-2.5 text-[0.98rem] text-[#a0a09d] transition-colors duration-300 hover:text-white">
+            <Icon svg={s.icon} class="size-5" />{s.label}
           </a>
         ))}
       </nav>
@@ -109,7 +109,7 @@ const sections = [
   </main>
 
   <footer class="relative mx-auto flex w-[calc(100%-2rem)] max-w-[71rem] items-center justify-center sm:justify-between border-t border-white/[0.13] pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-5 text-[0.8rem] text-[#8f8f8c] sm:w-[calc(100%-4rem)]">
-    <span>© {new Date().getFullYear()} Gabriel Da Silva Freitas</span>
+    <span>© {new Date().getFullYear()} Gabriel Freitas</span>
     <a href="https://github.com/freitasbtw" target="_blank" rel="noopener" class="hidden min-h-11 items-center transition-colors duration-300 hover:text-white sm:inline-flex">github.com/freitasbtw</a>
   </footer>
 </Base>

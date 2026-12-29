@@ -1,6 +1,6 @@
 # freitasdev
 
-Portfólio pessoal de Gabriel Da Silva Freitas: https://freitasbtw.github.io/freitasdev/
+Portfólio pessoal de Gabriel Freitas: https://freitasbtw.github.io/freitasdev/
 
 Site estático feito com [Astro](https://astro.build) e TypeScript, em português (`/`) e inglês (`/en/`).
 

@@ -1,8 +1,8 @@
 import type { ImageMetadata } from "astro";
-import github from "@phosphor-icons/core/regular/github-logo.svg?raw";
-import instagram from "@phosphor-icons/core/regular/instagram-logo.svg?raw";
-import linkedin from "@phosphor-icons/core/regular/linkedin-logo.svg?raw";
-import x from "@phosphor-icons/core/regular/x-logo.svg?raw";
+import github from "@phosphor-icons/core/fill/github-logo-fill.svg?raw";
+import instagram from "@phosphor-icons/core/fill/instagram-logo-fill.svg?raw";
+import linkedin from "@phosphor-icons/core/fill/linkedin-logo-fill.svg?raw";
+import x from "@phosphor-icons/core/fill/x-logo-fill.svg?raw";
 import fluentwords from "../assets/fluentwords.png";
 import mindfit from "../assets/mindfit.png";
 import felipe from "../assets/people/felipe.jpg";
@@ -36,8 +36,8 @@ export const socials = [
 
 export const copy = {
   "pt-BR": {
-    title: "Gabriel Da Silva Freitas — Desenvolvedor",
-    description: "Portfólio de Gabriel Da Silva Freitas — desenvolvedor de produtos, aplicativos e experiências digitais.",
+    title: "Gabriel Freitas — Desenvolvedor",
+    description: "Portfólio de Gabriel Freitas — desenvolvedor de produtos, aplicativos e experiências digitais.",
     skip: "Pular para o conteúdo",
     nav: "Navegação da página",
     language: "Idioma",
@@ -55,13 +55,13 @@ export const copy = {
     source: "Código",
     live: "Projeto online",
     newTab: "abre em nova aba",
-    portraitAlt: "Retrato de Gabriel Da Silva Freitas",
+    portraitAlt: "Retrato de Gabriel Freitas",
     notFound: "Esta página não existe.",
     home: "Ir para o início",
   },
   en: {
-    title: "Gabriel Da Silva Freitas — Developer",
-    description: "Portfolio of Gabriel Da Silva Freitas — developer of products, apps, and digital experiences.",
+    title: "Gabriel Freitas — Developer",
+    description: "Portfolio of Gabriel Freitas — developer of products, apps, and digital experiences.",
     skip: "Skip to content",
     nav: "Page navigation",
     language: "Language",
@@ -79,7 +79,7 @@ export const copy = {
     source: "Source",
     live: "Live project",
     newTab: "opens in a new tab",
-    portraitAlt: "Portrait of Gabriel Da Silva Freitas",
+    portraitAlt: "Portrait of Gabriel Freitas",
     notFound: "This page doesn't exist.",
     home: "Go to the home page",
   },
