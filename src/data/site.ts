@@ -10,6 +10,7 @@ import gabriel from "../assets/people/gabriel.jpg";
 import mateus from "../assets/people/mateus.jpg";
 import murilo from "../assets/people/murilo.jpg";
 import roberto from "../assets/people/roberto.jpg";
+import surica from "../assets/surica.png";
 import vigilante from "../assets/vigilante-ai.png";
 import whereItFalls from "../assets/where-it-falls.png";
 
@@ -99,6 +100,19 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "surica",
+    title: "Suricá Produtora",
+    category: { "pt-BR": "Web · Audiovisual", en: "Web · Video production" },
+    summary: {
+      "pt-BR": "Site institucional e portfólio bilíngue de uma produtora de conteúdo para YouTube. Reúne catálogo pesquisável por categoria, edição via Google Sheets e métricas de vídeos e canais pela API do YouTube.",
+      en: "A bilingual website and portfolio for a YouTube content production company. It combines a searchable catalog by category, editing through Google Sheets, and video and channel metrics from the YouTube API.",
+    },
+    tags: ["Next.js", "TypeScript", "GSAP"],
+    team: [people.gabriel],
+    live: "https://surica.cc/",
+    image: surica,
+  },
   {
     id: "fluentwords",
     title: "FluentWords",
