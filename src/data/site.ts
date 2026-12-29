@@ -131,6 +131,7 @@ export const projects: Project[] = [
     team: [people.gabriel, people.murilo, people.mateus, people.roberto, people.felipe],
     source: "https://github.com/freitasbtw/whereitfalls",
     image: whereItFalls,
+    contain: true,
   },
   {
     id: "mindfit",
@@ -159,5 +160,6 @@ export const projects: Project[] = [
     source: "https://github.com/freitasbtw/vigilante-ai",
     live: "https://vigilante-ai.vercel.app",
     image: vigilante,
+    contain: true,
   },
 ];
