@@ -3,6 +3,7 @@ import github from "@phosphor-icons/core/fill/github-logo-fill.svg?raw";
 import instagram from "@phosphor-icons/core/fill/instagram-logo-fill.svg?raw";
 import linkedin from "@phosphor-icons/core/fill/linkedin-logo-fill.svg?raw";
 import x from "@phosphor-icons/core/fill/x-logo-fill.svg?raw";
+import brazilianHumanizer from "../assets/brazilian-humanizer.webp";
 import fluentwords from "../assets/fluentwords.png";
 import mindfit from "../assets/mindfit.png";
 import felipe from "../assets/people/felipe.jpg";
@@ -112,6 +113,7 @@ export interface Skill {
   tags: string[];
   skillsSh: string;
   source: string;
+  image?: ImageMetadata;
 }
 
 export const skills: Skill[] = [
@@ -132,6 +134,7 @@ export const skills: Skill[] = [
     tags: ["Agent Skills", "PT-BR", "MIT"],
     skillsSh: "https://skills.sh/freitasbtw/brazilian-humanizer",
     source: "https://github.com/freitasbtw/brazilian-humanizer",
+    image: brazilianHumanizer,
   },
 ];
 

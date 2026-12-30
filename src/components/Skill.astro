@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import arrow from "@phosphor-icons/core/regular/arrow-up-right.svg?raw";
 import check from "@phosphor-icons/core/regular/check.svg?raw";
 import closeIcon from "@phosphor-icons/core/regular/x.svg?raw";
@@ -34,9 +35,15 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
   >
     <div class="w-full">
       <div class="flex items-start justify-between gap-3">
-        <span class="grid size-8 shrink-0 place-items-center rounded-md border border-white/[0.1] bg-[#0a0a0b] text-[#a7a7a4] transition-colors duration-300 group-hover:border-white/[0.18] group-hover:text-white">
-          <Icon svg={terminal} class="size-4" />
-        </span>
+        {s.image ? (
+          <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-lg border border-white/[0.12] bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.12),rgba(255,255,255,0.03))] p-1 transition-colors duration-300 group-hover:border-white/[0.22]">
+            <Image src={s.image} alt="" width={44} height={44} densities={[1, 2, 3]} class="size-full object-contain transition-transform duration-300 group-hover:scale-[1.06]" />
+          </span>
+        ) : (
+          <span class="grid size-8 shrink-0 place-items-center rounded-md border border-white/[0.1] bg-[#0a0a0b] text-[#a7a7a4] transition-colors duration-300 group-hover:border-white/[0.18] group-hover:text-white">
+            <Icon svg={terminal} class="size-4" />
+          </span>
+        )}
         <span class="inline-flex items-center gap-1 text-[0.72rem] font-medium text-[#8f8f8c] transition-colors duration-300 group-hover:text-[#d8d8d4]">
           {t.viewDetails}
           <Icon svg={arrow} class="size-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -57,10 +64,16 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
     <div class="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-white/[0.14] bg-[#101014] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.65)] sm:p-6">
       <div class="flex items-start justify-between gap-4">
         <div class="min-w-0">
-          <div class="flex items-center gap-2.5">
-            <span class="grid size-8 shrink-0 place-items-center rounded-md border border-white/[0.1] bg-[#0a0a0b] text-[#d8d8d4]">
-              <Icon svg={terminal} class="size-4" />
-            </span>
+          <div class="flex items-center gap-3">
+            {s.image ? (
+              <span class="grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-white/[0.12] bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.12),rgba(255,255,255,0.03))] p-1">
+                <Image src={s.image} alt="" width={48} height={48} densities={[1, 2, 3]} class="size-full object-contain" />
+              </span>
+            ) : (
+              <span class="grid size-8 shrink-0 place-items-center rounded-md border border-white/[0.1] bg-[#0a0a0b] text-[#d8d8d4]">
+                <Icon svg={terminal} class="size-4" />
+              </span>
+            )}
             <div class="min-w-0">
               <h3 id={titleId} class="text-[1.35rem] font-semibold leading-tight tracking-[-0.04em] text-[#f4f4f2] sm:text-[1.5rem]">{s.title}</h3>
               <p class="mt-0.5 text-[0.75rem] leading-none text-[#8f8f8c]">{s.category[lang]}</p>
