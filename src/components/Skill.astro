@@ -29,6 +29,7 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
   <button
     type="button"
     data-open-skill={dialogId}
+    data-skill-id={s.id}
     aria-haspopup="dialog"
     aria-controls={dialogId}
     class="group flex h-full w-full cursor-pointer flex-col justify-between rounded-lg border border-white/[0.12] bg-[#101014] p-4 text-left transition-[border-color,background-color,transform] duration-300 hover:border-white/[0.24] hover:bg-[#141419] active:scale-[0.99]"
@@ -183,17 +184,64 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
 </article>
 
 <script>
+  const skillMap = new Map<string, { trigger: HTMLButtonElement; dialog: HTMLDialogElement }>();
   const triggers = document.querySelectorAll<HTMLButtonElement>("[data-open-skill]");
+  let syncingFromHistory = false;
+
+  const getSkillFromUrl = (): string | null => {
+    const param = new URLSearchParams(window.location.search).get("skill");
+    if (param) return param;
+    const hash = window.location.hash;
+    if (hash.startsWith("#skill=")) return decodeURIComponent(hash.slice("#skill=".length));
+    return null;
+  };
+
+  const syncLanguageLinks = (skillId: string | null) => {
+    const langLinks = document.querySelectorAll<HTMLAnchorElement>("nav a[hreflang]");
+    for (const anchor of langLinks) {
+      const url = new URL(anchor.href, window.location.origin);
+      if (skillId) url.searchParams.set("skill", skillId);
+      else url.searchParams.delete("skill");
+      anchor.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
+    }
+  };
+
+  const setSkillInUrl = (skillId: string | null, mode: "push" | "replace") => {
+    const url = new URL(window.location.href);
+    if (skillId) {
+      url.searchParams.set("skill", skillId);
+    } else {
+      url.searchParams.delete("skill");
+    }
+    if (url.hash.startsWith("#skill=")) {
+      url.hash = "";
+    }
+    if (url.href !== window.location.href) {
+      if (mode === "push") window.history.pushState(null, "", url);
+      else window.history.replaceState(null, "", url);
+    }
+    syncLanguageLinks(skillId);
+  };
+
+  const scrollToSkills = () => {
+    document.getElementById("skills")?.scrollIntoView({ behavior: "instant", block: "start" });
+  };
 
   for (const trigger of triggers) {
     const dialogId = trigger.dataset.openSkill;
-    if (!dialogId) continue;
+    const skillId = trigger.dataset.skillId;
+    if (!dialogId || !skillId) continue;
 
     const dialog = document.getElementById(dialogId);
     if (!(dialog instanceof HTMLDialogElement)) continue;
 
+    skillMap.set(skillId, { trigger, dialog });
+
     trigger.addEventListener("click", () => {
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) {
+        dialog.showModal();
+        setSkillInUrl(skillId, "push");
+      }
     });
 
     const closeBtn = dialog.querySelector<HTMLButtonElement>("[data-close-skill]");
@@ -205,6 +253,9 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
 
     dialog.addEventListener("close", () => {
       trigger.focus();
+      if (!syncingFromHistory && getSkillFromUrl() === skillId) {
+        setSkillInUrl(null, "push");
+      }
     });
 
     const tabs = dialog.querySelectorAll<HTMLButtonElement>("[data-skill-tab]");
@@ -228,6 +279,43 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
       });
     }
   }
+
+  const syncFromUrl = (initial: boolean) => {
+    syncingFromHistory = true;
+    const skillId = getSkillFromUrl();
+
+    for (const [id, entry] of skillMap) {
+      if (id !== skillId && entry.dialog.open) {
+        entry.dialog.close();
+      }
+    }
+
+    if (skillId) {
+      const entry = skillMap.get(skillId);
+      if (entry) {
+        if (initial) {
+          scrollToSkills();
+          if (window.location.hash.startsWith("#skill=")) {
+            setSkillInUrl(skillId, "replace");
+          }
+        }
+        if (!entry.dialog.open) {
+          entry.dialog.showModal();
+        }
+        syncLanguageLinks(skillId);
+      } else {
+        syncLanguageLinks(null);
+      }
+    } else {
+      syncLanguageLinks(null);
+    }
+
+    syncingFromHistory = false;
+  };
+
+  window.addEventListener("popstate", () => syncFromUrl(false));
+  window.addEventListener("hashchange", () => syncFromUrl(false));
+  syncFromUrl(true);
 
   const copyButtons = document.querySelectorAll<HTMLButtonElement>("[data-copy-command]");
 
