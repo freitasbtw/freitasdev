@@ -13,6 +13,10 @@ const { skill: s, lang, index } = Astro.props;
 const t = copy[lang];
 const dialogId = `skill-dialog-${s.id}`;
 const titleId = `skill-dialog-title-${s.id}`;
+const commandTabId = `skill-tab-command-${s.id}`;
+const promptTabId = `skill-tab-prompt-${s.id}`;
+const commandPanelId = `skill-panel-command-${s.id}`;
+const promptPanelId = `skill-panel-prompt-${s.id}`;
 const link = "group inline-flex min-h-10 touch-manipulation items-center gap-1.5 text-sm font-medium text-[#d8d8d4] transition-colors duration-300 hover:text-white active:translate-y-px";
 const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5";
 ---
@@ -84,24 +88,72 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
       </ul>
 
       <div class="mt-5 border-t border-white/[0.1] pt-4">
-        <p class="mb-2 text-[0.72rem] font-medium uppercase tracking-[0.08em] text-[#8f8f8c]">{t.install}</p>
-        <div class="flex min-w-0 max-w-full items-center gap-2 rounded-md border border-white/[0.12] bg-[#0a0a0b] py-2 pl-3 pr-2 sm:py-1.5 sm:pr-1.5">
-          <Icon svg={terminal} class="size-4 text-[#8f8f8c]" />
-          <code class="min-w-0 flex-1 break-words font-mono text-[0.78rem] leading-snug text-[#d8d8d4] sm:text-[0.8rem]">{s.install}</code>
-          <button
-            type="button"
-            data-copy-command={s.install}
-            data-label-copy={t.copyCommand}
-            data-label-copied={t.copied}
-            aria-label={`${t.copyCommand}: ${s.install}`}
-            title={t.copyCommand}
-            class="group/copy ml-1 inline-flex min-h-8 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 rounded border border-white/[0.1] bg-white/[0.04] px-2.5 text-[0.74rem] font-medium text-[#d8d8d4] transition-colors duration-200 hover:border-white/[0.22] hover:bg-white/[0.09] hover:text-white active:scale-[0.97] data-[copied=true]:border-white/30 data-[copied=true]:bg-white data-[copied=true]:text-[#0a0a0b]"
-          >
-            <span data-icon-copy><Icon svg={copyIcon} class="size-3.5" /></span>
-            <span data-icon-check class="hidden"><Icon svg={check} class="size-3.5" /></span>
-            <span data-copy-text class="hidden sm:inline">{t.copyCommand}</span>
-          </button>
-          <span class="sr-only" aria-live="polite" data-copy-status></span>
+        <div class="mb-2.5 flex items-center justify-between gap-3">
+          <p class="text-[0.72rem] font-medium uppercase tracking-[0.08em] text-[#8f8f8c]">{t.install}</p>
+          <div role="tablist" aria-label={t.installMode} class="inline-flex items-center rounded-full border border-white/[0.12] bg-[#0a0a0b] p-0.5">
+            <button
+              id={commandTabId}
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls={commandPanelId}
+              data-skill-tab="command"
+              data-active="true"
+              class="cursor-pointer touch-manipulation rounded-full px-2.5 py-1 text-[0.72rem] font-medium text-[#a0a09d] transition-colors duration-200 hover:text-white data-[active=true]:bg-white data-[active=true]:text-[#0a0a0b]"
+            >{t.commandTab}</button>
+            <button
+              id={promptTabId}
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls={promptPanelId}
+              data-skill-tab="prompt"
+              class="cursor-pointer touch-manipulation rounded-full px-2.5 py-1 text-[0.72rem] font-medium text-[#a0a09d] transition-colors duration-200 hover:text-white data-[active=true]:bg-white data-[active=true]:text-[#0a0a0b]"
+            >{t.promptTab}</button>
+          </div>
+        </div>
+
+        <div id={commandPanelId} role="tabpanel" aria-labelledby={commandTabId} data-skill-panel="command">
+          <div class="flex min-w-0 max-w-full items-center gap-2 rounded-md border border-white/[0.12] bg-[#0a0a0b] py-2 pl-3 pr-2 sm:py-1.5 sm:pr-1.5">
+            <Icon svg={terminal} class="size-4 text-[#8f8f8c]" />
+            <code class="min-w-0 flex-1 break-words font-mono text-[0.78rem] leading-snug text-[#d8d8d4] sm:text-[0.8rem]">{s.install}</code>
+            <button
+              type="button"
+              data-copy-command={s.install}
+              data-label-copy={t.copyCommand}
+              data-label-copied={t.copied}
+              aria-label={`${t.copyCommand}: ${s.install}`}
+              title={t.copyCommand}
+              class="group/copy ml-1 inline-flex min-h-8 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 rounded border border-white/[0.1] bg-white/[0.04] px-2.5 text-[0.74rem] font-medium text-[#d8d8d4] transition-colors duration-200 hover:border-white/[0.22] hover:bg-white/[0.09] hover:text-white active:scale-[0.97] data-[copied=true]:border-white/30 data-[copied=true]:bg-white data-[copied=true]:text-[#0a0a0b]"
+            >
+              <span data-icon-copy><Icon svg={copyIcon} class="size-3.5" /></span>
+              <span data-icon-check class="hidden"><Icon svg={check} class="size-3.5" /></span>
+              <span data-copy-text class="hidden sm:inline">{t.copyCommand}</span>
+            </button>
+            <span class="sr-only" aria-live="polite" data-copy-status></span>
+          </div>
+        </div>
+
+        <div id={promptPanelId} role="tabpanel" aria-labelledby={promptTabId} data-skill-panel="prompt" hidden>
+          <div class="rounded-md border border-white/[0.12] bg-[#0a0a0b] p-3">
+            <p class="break-words font-mono text-[0.77rem] leading-[1.6] text-[#d8d8d4] sm:text-[0.79rem]">{s.prompt}</p>
+            <div class="mt-2.5 flex justify-end">
+              <button
+                type="button"
+                data-copy-command={s.prompt}
+                data-label-copy={t.copyPrompt}
+                data-label-copied={t.copied}
+                aria-label={`${t.copyPrompt}: ${s.title}`}
+                title={t.copyPrompt}
+                class="group/copy inline-flex min-h-8 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 rounded border border-white/[0.1] bg-white/[0.04] px-2.5 text-[0.74rem] font-medium text-[#d8d8d4] transition-colors duration-200 hover:border-white/[0.22] hover:bg-white/[0.09] hover:text-white active:scale-[0.97] data-[copied=true]:border-white/30 data-[copied=true]:bg-white data-[copied=true]:text-[#0a0a0b]"
+              >
+                <span data-icon-copy><Icon svg={copyIcon} class="size-3.5" /></span>
+                <span data-icon-check class="hidden"><Icon svg={check} class="size-3.5" /></span>
+                <span data-copy-text>{t.copyPrompt}</span>
+              </button>
+              <span class="sr-only" aria-live="polite" data-copy-status></span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -141,6 +193,27 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
     dialog.addEventListener("close", () => {
       trigger.focus();
     });
+
+    const tabs = dialog.querySelectorAll<HTMLButtonElement>("[data-skill-tab]");
+    const panels = dialog.querySelectorAll<HTMLElement>("[data-skill-panel]");
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.skillTab;
+        if (!target) return;
+
+        for (const item of tabs) {
+          const active = item.dataset.skillTab === target;
+          item.setAttribute("aria-selected", String(active));
+          if (active) item.dataset.active = "true";
+          else delete item.dataset.active;
+        }
+
+        for (const panel of panels) {
+          panel.hidden = panel.dataset.skillPanel !== target;
+        }
+      });
+    }
   }
 
   const copyButtons = document.querySelectorAll<HTMLButtonElement>("[data-copy-command]");

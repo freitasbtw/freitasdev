@@ -49,7 +49,11 @@ export const copy = {
     skillsIntro: "Ferramentas e instruções abertas para agentes de IA.",
     projectsIntro: "Uma seleção de produtos construídos para resolver problemas concretos.",
     copyCommand: "Copiar comando",
+    copyPrompt: "Copiar prompt",
     copied: "Copiado",
+    commandTab: "Comando",
+    promptTab: "Prompt",
+    installMode: "Modo de instalação",
     viewDetails: "Ver detalhes",
     install: "Instalação",
     close: "Fechar",
@@ -77,7 +81,11 @@ export const copy = {
     skillsIntro: "Open instructions and tools built for AI agents.",
     projectsIntro: "A selection of products built to solve concrete problems.",
     copyCommand: "Copy command",
+    copyPrompt: "Copy prompt",
     copied: "Copied",
+    commandTab: "Command",
+    promptTab: "Prompt",
+    installMode: "Install method",
     viewDetails: "View details",
     install: "Install",
     close: "Close",
@@ -100,6 +108,7 @@ export interface Skill {
   tagline: Text;
   summary: Text;
   install: string;
+  prompt: string;
   tags: string[];
   skillsSh: string;
   source: string;
@@ -119,6 +128,7 @@ export const skills: Skill[] = [
       en: "Agent skill that rewrites AI-sounding Brazilian Portuguese text so it reads naturally and directly, covering 25 PT-BR writing patterns.",
     },
     install: "npx skills add freitasbtw/brazilian-humanizer",
+    prompt: 'Use the skills in "https://github.com/freitasbtw/brazilian-humanizer" that are relevant to the current task. Run `npx skills add "https://github.com/freitasbtw/brazilian-humanizer"` and select the relevant skills, then follow their instructions.',
     tags: ["Agent Skills", "PT-BR", "MIT"],
     skillsSh: "https://skills.sh/freitasbtw/brazilian-humanizer",
     source: "https://github.com/freitasbtw/brazilian-humanizer",
