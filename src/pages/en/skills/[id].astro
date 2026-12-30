@@ -1,0 +1,15 @@
+---
+import Home from "../../../components/Home.astro";
+import { skills, type Skill } from "../../../data/site";
+
+export function getStaticPaths() {
+  return skills.map((skill) => ({
+    params: { id: skill.id },
+    props: { skill },
+  }));
+}
+
+interface Props { skill: Skill }
+const { skill } = Astro.props;
+---
+<Home lang="en" initialSkill={skill} />

@@ -186,6 +186,8 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
 <script>
   const skillMap = new Map<string, { trigger: HTMLButtonElement; dialog: HTMLDialogElement }>();
   const triggers = document.querySelectorAll<HTMLButtonElement>("[data-open-skill]");
+  const skillsSection = document.getElementById("skills");
+  const homePath = skillsSection?.dataset.homePath ?? "/";
   let syncingFromHistory = false;
 
   const getSkillFromUrl = (): string | null => {
@@ -193,6 +195,8 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
     if (param) return param;
     const hash = window.location.hash;
     if (hash.startsWith("#skill=")) return decodeURIComponent(hash.slice("#skill=".length));
+    const routeMatch = window.location.pathname.match(/\/skills\/([^/]+)\/?$/);
+    if (routeMatch?.[1]) return decodeURIComponent(routeMatch[1]);
     return null;
   };
 
@@ -200,6 +204,8 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
     const langLinks = document.querySelectorAll<HTMLAnchorElement>("nav a[hreflang]");
     for (const anchor of langLinks) {
       const url = new URL(anchor.href, window.location.origin);
+      const basePath = url.pathname.replace(/\/skills\/[^/]+\/?$/, "/");
+      url.pathname = basePath;
       if (skillId) url.searchParams.set("skill", skillId);
       else url.searchParams.delete("skill");
       anchor.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
@@ -209,9 +215,14 @@ const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-tran
   const setSkillInUrl = (skillId: string | null, mode: "push" | "replace") => {
     const url = new URL(window.location.href);
     if (skillId) {
-      url.searchParams.set("skill", skillId);
+      if (!/\/skills\/[^/]+\/?$/.test(url.pathname)) {
+        url.searchParams.set("skill", skillId);
+      }
     } else {
       url.searchParams.delete("skill");
+      if (/\/skills\/[^/]+\/?$/.test(url.pathname)) {
+        url.pathname = homePath;
+      }
     }
     if (url.hash.startsWith("#skill=")) {
       url.hash = "";

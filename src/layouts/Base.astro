@@ -3,12 +3,27 @@ import "@fontsource-variable/dm-sans";
 import "../styles/global.css";
 import { copy, type Lang } from "../data/site";
 
-interface Props { lang: Lang; title?: string; noindex?: boolean }
-const { lang, title, noindex = false } = Astro.props;
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  path?: string;
+  altPaths?: Record<Lang, string>;
+  ogImage?: string;
+  ogImageAlt?: string;
+  noindex?: boolean;
+}
+const { lang, title, description, path, altPaths, ogImage, ogImageAlt, noindex = false } = Astro.props;
 const t = copy[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const abs = (path: string) => new URL(`${base}${path}`, Astro.site).href;
+const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 const pageTitle = title ?? t.title;
+const pageDescription = description ?? t.description;
+const canonicalPath = path ?? (lang === "en" ? "/en/" : "/");
+const ptPath = altPaths?.["pt-BR"] ?? "/";
+const enPath = altPaths?.en ?? "/en/";
+const imageUrl = abs(ogImage ?? "/og/home.png");
+const imageAlt = ogImageAlt ?? t.ogAlt;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -16,26 +31,32 @@ const pageTitle = title ?? t.title;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="description" content={t.description} />
+    <meta name="description" content={pageDescription} />
     <meta name="theme-color" content="#0a0a0b" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     {noindex ? <meta name="robots" content="noindex" /> : (
       <>
-        <link rel="canonical" href={abs(lang === "en" ? "/en/" : "/")} />
-        <link rel="alternate" hreflang="pt-BR" href={abs("/")} />
-        <link rel="alternate" hreflang="en" href={abs("/en/")} />
-        <link rel="alternate" hreflang="x-default" href={abs("/")} />
+        <link rel="canonical" href={abs(canonicalPath)} />
+        <link rel="alternate" hreflang="pt-BR" href={abs(ptPath)} />
+        <link rel="alternate" hreflang="en" href={abs(enPath)} />
+        <link rel="alternate" hreflang="x-default" href={abs(ptPath)} />
       </>
     )}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.title} />
+    <meta property="og:url" content={abs(canonicalPath)} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={t.description} />
-    <meta property="og:url" content={abs(lang === "en" ? "/en/" : "/")} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:locale" content={lang === "en" ? "en_US" : "pt_BR"} />
-    <meta property="og:image" content={abs("/og.jpg")} />
+    <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
   </head>
   <body class="bg-[#0a0a0b] text-[#f4f4f2] selection:bg-white selection:text-[#0a0a0b]">
     <div aria-hidden="true" class="noise-layer"></div>

@@ -65,6 +65,7 @@ export const copy = {
     live: "Projeto online",
     newTab: "abre em nova aba",
     portraitAlt: "Retrato de Gabriel Freitas",
+    ogAlt: "Portfólio de Gabriel Freitas, desenvolvedor de produtos digitais",
     notFound: "Esta página não existe.",
     home: "Ir para o início",
   },
@@ -97,6 +98,7 @@ export const copy = {
     live: "Live project",
     newTab: "opens in a new tab",
     portraitAlt: "Portrait of Gabriel Freitas",
+    ogAlt: "Portfolio of Gabriel Freitas, digital product developer",
     notFound: "This page doesn't exist.",
     home: "Go to the home page",
   },
@@ -114,6 +116,8 @@ export interface Skill {
   skillsSh: string;
   source: string;
   image?: ImageMetadata;
+  ogImage?: string;
+  ogAlt?: Text;
 }
 
 export const skills: Skill[] = [
@@ -135,6 +139,11 @@ export const skills: Skill[] = [
     skillsSh: "https://skills.sh/freitasbtw/brazilian-humanizer",
     source: "https://github.com/freitasbtw/brazilian-humanizer",
     image: brazilianHumanizer,
+    ogImage: "/og/brazilian-humanizer.png",
+    ogAlt: {
+      "pt-BR": "Brazilian Humanizer, agent skill para reescrever textos em PT-BR de forma natural e direta",
+      en: "Brazilian Humanizer, agent skill to rewrite Brazilian Portuguese text naturally and directly",
+    },
   },
 ];
 

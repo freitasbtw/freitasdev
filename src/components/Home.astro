@@ -9,15 +9,18 @@ import Icon from "./Icon.astro";
 import Project from "./Project.astro";
 import Skill from "./Skill.astro";
 import portrait from "../assets/portrait.jpg";
-import { copy, projects, skills, socials, type Lang } from "../data/site";
+import { copy, projects, skills, socials, type Lang, type Skill as SkillItem } from "../data/site";
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; initialSkill?: SkillItem }
+const { lang, initialSkill } = Astro.props;
 const t = copy[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const homePath = lang === "en" ? `${base}/en/` : `${base}/`;
+const ptPath = initialSkill ? `/skills/${initialSkill.id}/` : "/";
+const enPath = initialSkill ? `/en/skills/${initialSkill.id}/` : "/en/";
 const languages = [
-  { code: "pt-BR", short: "PT", name: "Português (Brasil)", href: `${base}/` },
-  { code: "en", short: "EN", name: "English (United States)", href: `${base}/en/` },
+  { code: "pt-BR", short: "PT", name: "Português (Brasil)", href: `${base}${ptPath}` },
+  { code: "en", short: "EN", name: "English (United States)", href: `${base}${enPath}` },
 ];
 const sections = [
   { href: "#sobre", icon: user, label: t.about },
@@ -25,7 +28,15 @@ const sections = [
   { href: "#projetos", icon: folder, label: t.projects },
 ];
 ---
-<Base lang={lang}>
+<Base
+  lang={lang}
+  title={initialSkill ? `${initialSkill.title} · ${t.title}` : undefined}
+  description={initialSkill ? initialSkill.summary[lang] : undefined}
+  path={initialSkill ? (lang === "en" ? enPath : ptPath) : undefined}
+  altPaths={initialSkill ? { "pt-BR": ptPath, en: enPath } : undefined}
+  ogImage={initialSkill?.ogImage}
+  ogImageAlt={initialSkill?.ogAlt?.[lang]}
+>
   <a href="#sobre" class="fixed left-4 top-4 z-30 -translate-y-24 bg-white px-4 py-3 text-sm font-medium text-[#0a0a0b] focus:translate-y-0">{t.skip}</a>
 
   <div class="pointer-events-none absolute left-1/2 top-[max(1rem,env(safe-area-inset-top))] z-20 flex w-full max-w-[76rem] -translate-x-1/2 justify-center px-4 sm:px-8 lg:fixed lg:justify-end lg:px-10">
@@ -96,7 +107,13 @@ const sections = [
         <p class="mt-6 max-w-[42rem] max-lg:mx-auto text-[1.02rem] leading-[1.72] tracking-[-0.015em] text-[#a7a7a4] sm:text-[1.08rem]">{t.bio}</p>
       </section>
 
-      <section id="skills" class="mt-12 scroll-mt-20" aria-labelledby="skills-title">
+      <section
+        id="skills"
+        class="mt-12 scroll-mt-20"
+        aria-labelledby="skills-title"
+        data-home-path={homePath}
+        data-initial-skill={initialSkill?.id}
+      >
         <h2 id="skills-title" class="content-reveal max-lg:text-center text-[2rem] font-semibold tracking-[-0.055em]">{t.skills}</h2>
         <p class="content-reveal mb-5 mt-1 max-w-[34rem] max-lg:mx-auto max-lg:text-center text-[0.95rem] leading-relaxed text-[#8f8f8c]">{t.skillsIntro}</p>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
