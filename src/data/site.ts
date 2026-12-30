@@ -43,9 +43,17 @@ export const copy = {
     language: "Idioma",
     role: "desenvolvedor de produtos digitais",
     about: "sobre",
+    skills: "skills",
     projects: "projetos",
     bio: "Desenvolvo produtos para desktop, web e inteligência artificial. Meu foco está na interseção entre experiência, performance e engenharia: transformar ideias em software claro, útil e bem construído.",
+    skillsIntro: "Ferramentas e instruções abertas para agentes de IA.",
     projectsIntro: "Uma seleção de produtos construídos para resolver problemas concretos.",
+    copyCommand: "Copiar comando",
+    copied: "Copiado",
+    viewDetails: "Ver detalhes",
+    install: "Instalação",
+    close: "Fechar",
+    skillsSh: "skills.sh",
     solo: "projeto solo",
     tldr: "RESUMO",
     source: "Código",
@@ -63,9 +71,17 @@ export const copy = {
     language: "Language",
     role: "digital product developer",
     about: "about",
+    skills: "skills",
     projects: "projects",
     bio: "I build desktop, web, and artificial intelligence products. My work sits at the intersection of experience, performance, and engineering: turning ideas into clear, useful, and well-built software.",
+    skillsIntro: "Open instructions and tools built for AI agents.",
     projectsIntro: "A selection of products built to solve concrete problems.",
+    copyCommand: "Copy command",
+    copied: "Copied",
+    viewDetails: "View details",
+    install: "Install",
+    close: "Close",
+    skillsSh: "skills.sh",
     solo: "solo project",
     tldr: "TLDR",
     source: "Source",
@@ -76,6 +92,38 @@ export const copy = {
     home: "Go to the home page",
   },
 } satisfies Record<Lang, Record<string, string>>;
+
+export interface Skill {
+  id: string;
+  title: string;
+  category: Text;
+  tagline: Text;
+  summary: Text;
+  install: string;
+  tags: string[];
+  skillsSh: string;
+  source: string;
+}
+
+export const skills: Skill[] = [
+  {
+    id: "brazilian-humanizer",
+    title: "Brazilian Humanizer",
+    category: { "pt-BR": "Agent Skill · PT-BR", en: "Agent Skill · PT-BR" },
+    tagline: {
+      "pt-BR": "Reescreve textos em PT-BR com cara de IA para soar natural e direto.",
+      en: "Rewrites AI-sounding PT-BR text to read naturally and directly.",
+    },
+    summary: {
+      "pt-BR": "Agent skill que reescreve textos em português brasileiro com cara de IA para soar natural e direto, com 25 padrões pensados para PT-BR.",
+      en: "Agent skill that rewrites AI-sounding Brazilian Portuguese text so it reads naturally and directly, covering 25 PT-BR writing patterns.",
+    },
+    install: "npx skills add freitasbtw/brazilian-humanizer",
+    tags: ["Agent Skills", "PT-BR", "MIT"],
+    skillsSh: "https://skills.sh/freitasbtw/brazilian-humanizer",
+    source: "https://github.com/freitasbtw/brazilian-humanizer",
+  },
+];
 
 export interface Project {
   id: string;

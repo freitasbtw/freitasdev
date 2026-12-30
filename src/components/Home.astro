@@ -1,13 +1,15 @@
 ---
 import { Picture } from "astro:assets";
 import folder from "@phosphor-icons/core/regular/folder-open.svg?raw";
+import terminal from "@phosphor-icons/core/regular/terminal.svg?raw";
 import user from "@phosphor-icons/core/regular/user.svg?raw";
 import Base from "../layouts/Base.astro";
 import Flag from "./Flag.astro";
 import Icon from "./Icon.astro";
 import Project from "./Project.astro";
+import Skill from "./Skill.astro";
 import portrait from "../assets/portrait.jpg";
-import { copy, projects, socials, type Lang } from "../data/site";
+import { copy, projects, skills, socials, type Lang } from "../data/site";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,6 +21,7 @@ const languages = [
 ];
 const sections = [
   { href: "#sobre", icon: user, label: t.about },
+  { href: "#skills", icon: terminal, label: t.skills },
   { href: "#projetos", icon: folder, label: t.projects },
 ];
 ---
@@ -91,6 +94,14 @@ const sections = [
       <section id="sobre" class="content-reveal scroll-mt-24 max-lg:text-center">
         <h1 class="text-[4.45rem] font-semibold leading-[0.94] tracking-[-0.06em] max-lg:sr-only">Gabriel Freitas</h1>
         <p class="mt-6 max-w-[42rem] max-lg:mx-auto text-[1.02rem] leading-[1.72] tracking-[-0.015em] text-[#a7a7a4] sm:text-[1.08rem]">{t.bio}</p>
+      </section>
+
+      <section id="skills" class="mt-12 scroll-mt-20" aria-labelledby="skills-title">
+        <h2 id="skills-title" class="content-reveal max-lg:text-center text-[2rem] font-semibold tracking-[-0.055em]">{t.skills}</h2>
+        <p class="content-reveal mb-5 mt-1 max-w-[34rem] max-lg:mx-auto max-lg:text-center text-[0.95rem] leading-relaxed text-[#8f8f8c]">{t.skillsIntro}</p>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {skills.map((skill, index) => <Skill skill={skill} lang={lang} index={index} />)}
+        </div>
       </section>
 
       <section id="projetos" class="mt-12 scroll-mt-20" aria-labelledby="projects-title">

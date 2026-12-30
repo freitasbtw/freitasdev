@@ -1,0 +1,200 @@
+---
+import arrow from "@phosphor-icons/core/regular/arrow-up-right.svg?raw";
+import check from "@phosphor-icons/core/regular/check.svg?raw";
+import closeIcon from "@phosphor-icons/core/regular/x.svg?raw";
+import copyIcon from "@phosphor-icons/core/regular/copy.svg?raw";
+import github from "@phosphor-icons/core/regular/github-logo.svg?raw";
+import terminal from "@phosphor-icons/core/regular/terminal.svg?raw";
+import Icon from "./Icon.astro";
+import { copy, type Lang, type Skill } from "../data/site";
+
+interface Props { skill: Skill; lang: Lang; index: number }
+const { skill: s, lang, index } = Astro.props;
+const t = copy[lang];
+const dialogId = `skill-dialog-${s.id}`;
+const titleId = `skill-dialog-title-${s.id}`;
+const link = "group inline-flex min-h-10 touch-manipulation items-center gap-1.5 text-sm font-medium text-[#d8d8d4] transition-colors duration-300 hover:text-white active:translate-y-px";
+const arrowClass = "size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5";
+---
+<article
+  id={s.id}
+  class="skill-entry scroll-mt-20"
+  style={`--skill-delay: ${index * 70}ms`}
+>
+  <button
+    type="button"
+    data-open-skill={dialogId}
+    aria-haspopup="dialog"
+    aria-controls={dialogId}
+    class="group flex h-full w-full cursor-pointer flex-col justify-between rounded-lg border border-white/[0.12] bg-[#101014] p-4 text-left transition-[border-color,background-color,transform] duration-300 hover:border-white/[0.24] hover:bg-[#141419] active:scale-[0.99]"
+  >
+    <div class="w-full">
+      <div class="flex items-start justify-between gap-3">
+        <span class="grid size-8 shrink-0 place-items-center rounded-md border border-white/[0.1] bg-[#0a0a0b] text-[#a7a7a4] transition-colors duration-300 group-hover:border-white/[0.18] group-hover:text-white">
+          <Icon svg={terminal} class="size-4" />
+        </span>
+        <span class="inline-flex items-center gap-1 text-[0.72rem] font-medium text-[#8f8f8c] transition-colors duration-300 group-hover:text-[#d8d8d4]">
+          {t.viewDetails}
+          <Icon svg={arrow} class="size-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </span>
+      </div>
+
+      <h3 class="mt-3.5 text-[1.08rem] font-semibold leading-snug tracking-[-0.03em] text-[#f4f4f2]">{s.title}</h3>
+      <p class="mt-0.5 text-[0.73rem] text-[#8f8f8c]">{s.category[lang]}</p>
+      <p class="mt-2.5 text-[0.84rem] leading-[1.55] text-[#a7a7a4]">{s.tagline[lang]}</p>
+    </div>
+  </button>
+
+  <dialog
+    id={dialogId}
+    aria-labelledby={titleId}
+    class="skill-dialog"
+  >
+    <div class="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-white/[0.14] bg-[#101014] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.65)] sm:p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5">
+            <span class="grid size-8 shrink-0 place-items-center rounded-md border border-white/[0.1] bg-[#0a0a0b] text-[#d8d8d4]">
+              <Icon svg={terminal} class="size-4" />
+            </span>
+            <div class="min-w-0">
+              <h3 id={titleId} class="text-[1.35rem] font-semibold leading-tight tracking-[-0.04em] text-[#f4f4f2] sm:text-[1.5rem]">{s.title}</h3>
+              <p class="mt-0.5 text-[0.75rem] leading-none text-[#8f8f8c]">{s.category[lang]}</p>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-close-skill
+          aria-label={t.close}
+          title={t.close}
+          class="grid size-9 shrink-0 cursor-pointer touch-manipulation place-items-center rounded-md border border-white/[0.1] bg-white/[0.03] text-[#a0a09d] transition-colors duration-200 hover:border-white/[0.22] hover:bg-white/[0.08] hover:text-white active:scale-[0.96]"
+        >
+          <Icon svg={closeIcon} class="size-4" />
+        </button>
+      </div>
+
+      <p class="mt-4 text-[0.95rem] leading-[1.65] text-[#a7a7a4]">{s.summary[lang]}</p>
+
+      <ul class="mt-4 flex flex-wrap gap-1.5">
+        {s.tags.map((tag) => (
+          <li class="rounded border border-white/[0.13] px-2 py-0.5 text-[0.72rem] text-[#a0a09d]">{tag}</li>
+        ))}
+      </ul>
+
+      <div class="mt-5 border-t border-white/[0.1] pt-4">
+        <p class="mb-2 text-[0.72rem] font-medium uppercase tracking-[0.08em] text-[#8f8f8c]">{t.install}</p>
+        <div class="flex min-w-0 max-w-full items-center gap-2 rounded-md border border-white/[0.12] bg-[#0a0a0b] py-2 pl-3 pr-2 sm:py-1.5 sm:pr-1.5">
+          <Icon svg={terminal} class="size-4 text-[#8f8f8c]" />
+          <code class="min-w-0 flex-1 break-words font-mono text-[0.78rem] leading-snug text-[#d8d8d4] sm:text-[0.8rem]">{s.install}</code>
+          <button
+            type="button"
+            data-copy-command={s.install}
+            data-label-copy={t.copyCommand}
+            data-label-copied={t.copied}
+            aria-label={`${t.copyCommand}: ${s.install}`}
+            title={t.copyCommand}
+            class="group/copy ml-1 inline-flex min-h-8 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 rounded border border-white/[0.1] bg-white/[0.04] px-2.5 text-[0.74rem] font-medium text-[#d8d8d4] transition-colors duration-200 hover:border-white/[0.22] hover:bg-white/[0.09] hover:text-white active:scale-[0.97] data-[copied=true]:border-white/30 data-[copied=true]:bg-white data-[copied=true]:text-[#0a0a0b]"
+          >
+            <span data-icon-copy><Icon svg={copyIcon} class="size-3.5" /></span>
+            <span data-icon-check class="hidden"><Icon svg={check} class="size-3.5" /></span>
+            <span data-copy-text class="hidden sm:inline">{t.copyCommand}</span>
+          </button>
+          <span class="sr-only" aria-live="polite" data-copy-status></span>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-white/[0.1] pt-3">
+        <a href={s.skillsSh} target="_blank" rel="noopener" aria-label={`${t.skillsSh}: ${s.title} (${t.newTab})`} class={link}>
+          {t.skillsSh}<Icon svg={arrow} class={arrowClass} />
+        </a>
+        <a href={s.source} target="_blank" rel="noopener" aria-label={`GitHub: ${s.title} (${t.newTab})`} class={link}>
+          <Icon svg={github} class="size-[1.05rem]" />GitHub<Icon svg={arrow} class={arrowClass} />
+        </a>
+      </div>
+    </div>
+  </dialog>
+</article>
+
+<script>
+  const triggers = document.querySelectorAll<HTMLButtonElement>("[data-open-skill]");
+
+  for (const trigger of triggers) {
+    const dialogId = trigger.dataset.openSkill;
+    if (!dialogId) continue;
+
+    const dialog = document.getElementById(dialogId);
+    if (!(dialog instanceof HTMLDialogElement)) continue;
+
+    trigger.addEventListener("click", () => {
+      if (!dialog.open) dialog.showModal();
+    });
+
+    const closeBtn = dialog.querySelector<HTMLButtonElement>("[data-close-skill]");
+    closeBtn?.addEventListener("click", () => dialog.close());
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener("close", () => {
+      trigger.focus();
+    });
+  }
+
+  const copyButtons = document.querySelectorAll<HTMLButtonElement>("[data-copy-command]");
+
+  for (const button of copyButtons) {
+    let resetTimer: number | undefined;
+
+    button.addEventListener("click", async () => {
+      const command = button.dataset.copyCommand;
+      if (!command) return;
+
+      const copyLabel = button.dataset.labelCopy ?? "Copy";
+      const copiedLabel = button.dataset.labelCopied ?? "Copied";
+      const textEl = button.querySelector<HTMLElement>("[data-copy-text]");
+      const copyIconEl = button.querySelector<HTMLElement>("[data-icon-copy]");
+      const checkIconEl = button.querySelector<HTMLElement>("[data-icon-check]");
+      const statusEl = button.parentElement?.querySelector<HTMLElement>("[data-copy-status]");
+
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(command);
+        copied = true;
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = command;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(area);
+      }
+
+      if (!copied) return;
+
+      button.dataset.copied = "true";
+      button.setAttribute("aria-label", copiedLabel);
+      button.title = copiedLabel;
+      if (textEl) textEl.textContent = copiedLabel;
+      copyIconEl?.classList.add("hidden");
+      checkIconEl?.classList.remove("hidden");
+      if (statusEl) statusEl.textContent = copiedLabel;
+
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        delete button.dataset.copied;
+        button.setAttribute("aria-label", `${copyLabel}: ${command}`);
+        button.title = copyLabel;
+        if (textEl) textEl.textContent = copyLabel;
+        copyIconEl?.classList.remove("hidden");
+        checkIconEl?.classList.add("hidden");
+        if (statusEl) statusEl.textContent = "";
+      }, 2000);
+    });
+  }
+</script>
