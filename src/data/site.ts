@@ -14,6 +14,7 @@ import roberto from "../assets/people/roberto.jpg";
 import surica from "../assets/surica.png";
 import vigilante from "../assets/vigilante-ai.png";
 import whereItFalls from "../assets/where-it-falls.png";
+import xVirality from "../assets/x-virality.webp";
 
 export type Lang = "pt-BR" | "en";
 type Text = Record<Lang, string>;
@@ -143,6 +144,30 @@ export const skills: Skill[] = [
     ogAlt: {
       "pt-BR": "Brazilian Humanizer, agent skill para reescrever textos em PT-BR de forma natural e direta",
       en: "Brazilian Humanizer, agent skill to rewrite Brazilian Portuguese text naturally and directly",
+    },
+  },
+  {
+    id: "x-virality",
+    title: "X Virality",
+    category: { "pt-BR": "Agent Skill · X", en: "Agent Skill · X" },
+    tagline: {
+      "pt-BR": "6 modos editoriais e CLI zero-dependências para conteúdo orgânico no X.",
+      en: "6 editorial modes and a zero-dependency CLI for organic X content.",
+    },
+    summary: {
+      "pt-BR": "Agent skill para criar, auditar (0–100), reescrever, planejar e analisar conteúdo orgânico no X em 6 modos (Create, Audit, Rewrite, Strategy, Analyze e Reply), com CLI Node.js sem dependências.",
+      en: "Agent skill for creating, auditing (0–100), rewriting, planning, and analyzing organic X content across 6 modes (Create, Audit, Rewrite, Strategy, Analyze, and Reply), with a zero-dependency Node.js CLI.",
+    },
+    install: "npx skills add freitasbtw/x-virality",
+    prompt: 'Use the skills in "https://github.com/freitasbtw/x-virality" that are relevant to the current task. Run `npx skills add "https://github.com/freitasbtw/x-virality"` and select the relevant skills, then follow their instructions.',
+    tags: ["Agent Skills", "X / Twitter", "MIT"],
+    skillsSh: "https://skills.sh/freitasbtw/x-virality",
+    source: "https://github.com/freitasbtw/x-virality",
+    image: xVirality,
+    ogImage: "/og/x-virality.png",
+    ogAlt: {
+      "pt-BR": "X Virality, agent skill com 6 modos editoriais e CLI zero-dependências para conteúdo orgânico no X",
+      en: "X Virality, agent skill with 6 editorial modes and a zero-dependency CLI for organic X content",
     },
   },
 ];
